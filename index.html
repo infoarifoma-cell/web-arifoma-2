@@ -575,11 +575,7 @@ footer{background:var(--green-deeper);padding:64px 48px 40px;color:#fff}
       <h2>Contáctanos</h2>
       <button class="popup-close" onclick="closeContactPopup()">&times;</button>
     </div>
-    <form class="popup-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="20367103-e44a-47d0-8ef8-3193b96cb34e">
-      <input type="hidden" name="subject" value="Nueva consulta desde la web de ARIFOMA">
-      <input type="hidden" name="redirect" value="https://web-arifoma-2.vercel.app/gracias.html">
-      <input type="hidden" name="from_name" value="Web ARIFOMA">
+    <form class="popup-form" id="contactForm">
       <input type="text" name="nombre" placeholder="Nombre completo" required>
       <input type="email" name="email" placeholder="Email" required>
       <input type="tel" name="telefono" placeholder="Teléfono" required>
@@ -672,6 +668,40 @@ function closeContactPopup() {
   document.body.style.overflow = '';
 }
 window.addEventListener('click', e => { if (e.target === popup) closeContactPopup(); });
+
+// Form submit via AJAX
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.popup-submit');
+  const form = this;
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const data = new FormData(form);
+  data.delete('privacidad');
+  data.append('access_key', '20367103-e44a-47d0-8ef8-3193b96cb34e');
+  data.append('subject', 'Nueva consulta desde la web de ARIFOMA');
+  data.append('from_name', 'Web ARIFOMA');
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: data
+  })
+    .then(r => r.json())
+    .then(r => {
+      if (r.success) {
+        btn.textContent = 'Mensaje enviado ✓';
+        btn.style.background = '#3a7032';
+        setTimeout(() => { closeContactPopup(); form.reset(); btn.textContent = 'Enviar mensaje'; btn.style.background = ''; btn.disabled = false; }, 2500);
+      } else { throw new Error(); }
+    })
+    .catch(() => {
+      btn.textContent = 'Error. Intenta de nuevo';
+      btn.style.background = '#c44';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = 'Enviar mensaje'; btn.style.background = ''; }, 2500);
+    });
+});
 
 // Scroll reveal
 const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger');
