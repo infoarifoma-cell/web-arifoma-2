@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIFOMA — ÁRIDOS FONOLÍTICOS DE MASPALOMAS, SL</title>
+<link rel="icon" type="image/png" href="uploads/Logo.png">
+<link rel="apple-touch-icon" href="uploads/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#4a8c3f;
+  --green-light:#6fb85f;
+  --green-dark:#2e6025;
+  --green-deeper:#1b3d16;
+  --green-glow:rgba(74,140,63,.15);
+  --charcoal:#3d3d3d;
+  --dark:#111a0e;
+  --silver:#8a9a82;
+  --bg:#eef2eb;
+  --bg2:#e2e8de;
+  --bg3:#d6ddd1;
+  --white:#f6f8f4;
+  --text:#1a2416;
+  --muted:#556b4e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.stagger>*{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.stagger.visible>*{opacity:1;transform:translateY(0)}
+.stagger.visible>*:nth-child(1){transition-delay:.05s}
+.stagger.visible>*:nth-child(2){transition-delay:.1s}
+.stagger.visible>*:nth-child(3){transition-delay:.15s}
+.stagger.visible>*:nth-child(4){transition-delay:.2s}
+.stagger.visible>*:nth-child(5){transition-delay:.25s}
+.stagger.visible>*:nth-child(6){transition-delay:.3s}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:all .4s cubic-bezier(.16,1,.3,1)}
+header.scrolled{background:rgba(238,242,235,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .3s}
+.logo:hover{transform:scale(1.03)}
+.logo img{width:42px;height:42px;object-fit:contain}
+.logo-text{display:flex;flex-direction:column}
+.logo-name{font-weight:800;font-size:20px;letter-spacing:.06em;color:var(--dark);line-height:1.1}
+.logo-sub{font-size:9px;letter-spacing:.2em;color:var(--silver);text-transform:uppercase;font-weight:500}
+header:not(.scrolled) .logo-name{color:#fff}
+header:not(.scrolled) .logo-sub{color:rgba(255,255,255,.6)}
+nav{display:flex;gap:32px;align-items:center}
+nav a{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .3s,transform .3s;color:var(--charcoal)}
+nav a:hover{color:var(--green);transform:translateY(-1px)}
+header:not(.scrolled) nav a{color:rgba(255,255,255,.85)}
+header:not(.scrolled) nav a:hover{color:#fff}
+.nav-cta{padding:8px 20px;border:1.5px solid var(--green);color:var(--green)!important;border-radius:4px;transition:all .3s}
+.nav-cta:hover{background:var(--green);color:#fff!important;transform:translateY(-1px)}
+header:not(.scrolled) .nav-cta{border-color:rgba(255,255,255,.6);color:rgba(255,255,255,.9)!important}
+header:not(.scrolled) .nav-cta:hover{border-color:#fff;background:rgba(255,255,255,.15);color:#fff!important}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:101}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);transition:all .3s}
+header:not(.scrolled) .hamburger span{background:#fff}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35)}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}
+.hero-content{position:relative;z-index:2;max-width:800px;padding:0 24px;animation:heroIn 1s cubic-bezier(.16,1,.3,1) forwards;opacity:0}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+.hero-content{transform:translateY(30px)}
+.hero-label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--green-light);margin-bottom:24px}
+.hero-label::before,.hero-label::after{content:'';width:24px;height:1px;background:var(--green-light)}
+.hero h1{font-weight:900;font-size:clamp(42px,7vw,86px);line-height:.95;color:#fff;margin-bottom:24px;letter-spacing:-.02em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--green-light)}
+.hero-sub{font-size:18px;font-weight:300;color:rgba(255,255,255,.7);max-width:540px;margin:0 auto 40px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-radius:4px;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.btn-primary{background:var(--green);color:#fff;border:none;box-shadow:0 4px 20px rgba(74,140,63,.3)}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(74,140,63,.4)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bounce 2s infinite}
+.scroll-indicator span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.scroll-indicator svg{opacity:.4}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* STATS */
+.stats{background:var(--green-dark);border-bottom:none;padding:0 48px}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:0 auto}
+.stat{padding:40px 24px;text-align:center;position:relative;transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+.stat::after{content:'';position:absolute;right:0;top:25%;height:50%;width:1px;background:rgba(255,255,255,.15)}
+.stat:last-child::after{display:none}
+.stat-num{font-weight:900;font-size:42px;color:#fff;line-height:1;margin-bottom:6px;letter-spacing:-.02em}
+.stat-lbl{font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* SECTIONS */
+.section{padding:100px 48px}
+.section-narrow{max-width:1200px;margin:0 auto}
+.sec-label{font-size:12px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.sec-title{font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.05;color:var(--text);margin-bottom:16px;letter-spacing:-.02em}
+.sec-line{width:40px;height:3px;background:var(--green);border-radius:2px;margin-bottom:48px}
+
+/* PRODUCT GRID */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{background:var(--white);border:1px solid rgba(0,0,0,.05);border-radius:8px;padding:36px 28px;display:flex;flex-direction:column;gap:16px;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.product::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--green-light);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.product:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(27,61,22,.12);border-color:transparent}
+.product:hover::before{transform:scaleX(1)}
+.product-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green);background:var(--green-glow);padding:4px 10px;border-radius:3px;width:fit-content}
+.product-size{font-weight:900;font-size:48px;color:var(--text);line-height:1;letter-spacing:-.02em}
+.product-name{font-size:13px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--silver);margin-top:-4px}
+.product-divider{height:1px;background:rgba(0,0,0,.06)}
+.product-desc{font-size:14px;font-weight:400;color:var(--muted);line-height:1.7;flex:1}
+.product-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);border:1px solid rgba(0,0,0,.1);padding:4px 10px;border-radius:3px;transition:all .3s}
+.product:hover .chip{border-color:var(--green-glow);color:var(--green)}
+.apps-section .chip{color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.15)}
+.product-cta{background:var(--green-dark);border-radius:8px;border:none;color:#fff}
+.product-cta .product-tag{color:rgba(255,255,255,.8);background:rgba(255,255,255,.1)}
+.product-cta .product-size{color:#fff}
+.product-cta .product-name{color:rgba(255,255,255,.6)}
+.product-cta .product-divider{background:rgba(255,255,255,.15)}
+.product-cta .product-desc{color:rgba(255,255,255,.75)}
+.product-cta .chip{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2)}
+.product-cta-btn{font-weight:600;font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:12px 20px;border-radius:4px;cursor:pointer;text-align:center;transition:all .3s;width:100%;margin-top:auto}
+.product-cta-btn:hover{background:rgba(255,255,255,.15);border-color:#fff}
+
+/* APPLICATIONS */
+.apps-section{background:var(--green-deeper);color:#fff}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.app-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:36px 28px;display:flex;flex-direction:column;gap:16px;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.app-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.2);background:rgba(255,255,255,.12)}
+.app-icon{width:48px;height:48px;background:rgba(111,184,95,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background .3s}
+.app-card:hover .app-icon{background:var(--green-light);transition:background .3s}
+.app-card .app-icon svg path,.app-card .app-icon svg circle,.app-card .app-icon svg rect{stroke:var(--green-light)}
+.app-card:hover .app-icon svg path,.app-card:hover .app-icon svg circle,.app-card:hover .app-icon svg rect{stroke:#fff}
+.app-title{font-weight:700;font-size:18px;color:#fff}
+.app-desc{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
+
+/* CERTIFICATIONS */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert{background:var(--white);border:1px solid rgba(0,0,0,.05);border-radius:8px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.cert:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(27,61,22,.1)}
+.cert-big{font-weight:900;font-size:32px;color:var(--green);line-height:1.1}
+.cert-name{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text)}
+.cert-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:280px;gap:8px}
+.gallery-item{position:relative;overflow:hidden;border-radius:8px;cursor:pointer}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1),filter .4s}
+.gallery-item:hover img{transform:scale(1.05);filter:brightness(.8)}
+.gallery-item .gallery-label{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transform:translateY(8px);transition:all .4s cubic-bezier(.16,1,.3,1)}
+.gallery-item:hover .gallery-label{opacity:1;transform:translateY(0)}
+.gallery-label span{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff}
+
+/* ABOUT */
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-text{display:flex;flex-direction:column;gap:20px}
+.about-text p{font-size:16px;font-weight:400;color:var(--muted);line-height:1.8}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.about-img{overflow:hidden;border-radius:8px;height:220px}
+.about-img:first-child{grid-row:span 2;height:100%}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.about-img:hover img{transform:scale(1.05)}
+
+/* MAP */
+.map-section{display:grid;grid-template-columns:1fr 1fr}
+.map-info{padding:80px 48px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.map-detail{display:flex;gap:14px;align-items:flex-start}
+.map-detail svg{flex-shrink:0;margin-top:2px}
+.map-detail-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);font-weight:500;margin-bottom:2px}
+.map-detail-value{font-size:15px;color:var(--text)}
+.map-detail-value a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.1);transition:border-color .3s}
+.map-detail-value a:hover{border-color:var(--green)}
+.map-embed{min-height:500px;position:relative}
+.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:none;filter:grayscale(.3) contrast(1.05)}
+
+/* FOOTER */
+footer{background:var(--green-deeper);padding:64px 48px 40px;color:#fff}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:48px;margin-bottom:48px;max-width:1200px;margin-left:auto;margin-right:auto;margin-bottom:48px}
+.footer-brand p{font-size:14px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.7;margin-top:12px;max-width:260px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px}
+.footer-col p,.footer-col a{font-size:14px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;text-decoration:none;display:block}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;max-width:1200px;margin:0 auto}
+.footer-bottom p{font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+
+/* POPUP */
+.popup{display:none;position:fixed;z-index:1000;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);animation:fadeOverlay .3s}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+.popup-content{background:var(--bg);margin:8% auto;padding:40px;width:90%;max-width:480px;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:popIn .4s cubic-bezier(.16,1,.3,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.popup-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.popup-header h2{font-weight:800;font-size:24px;color:var(--text)}
+.popup-close{background:none;border:none;font-size:28px;color:var(--silver);cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:color .2s;border-radius:50%}
+.popup-close:hover{color:var(--text);background:var(--bg2)}
+.popup-form{display:flex;flex-direction:column;gap:14px}
+.popup-form input,.popup-form textarea{font-family:'Inter',sans-serif;font-size:14px;padding:12px 16px;border:1.5px solid rgba(0,0,0,.08);border-radius:6px;background:var(--white);color:var(--text);transition:all .3s}
+.popup-form input::placeholder,.popup-form textarea::placeholder{color:var(--silver)}
+.popup-form input:focus,.popup-form textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow)}
+.popup-form textarea{resize:vertical;min-height:100px}
+.popup-submit{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;letter-spacing:.05em;background:var(--green);color:#fff;border:none;padding:14px;border-radius:6px;cursor:pointer;transition:all .3s}
+.popup-submit:hover{background:var(--green-dark)}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:99;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:18px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .3s}
+.mobile-nav a:hover{color:var(--green)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{padding:0 24px}
+  .section{padding:72px 24px}
+  .products,.apps,.certs{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .gallery-item.tall{grid-row:auto}
+  .about-content{grid-template-columns:1fr;gap:40px}
+  .map-section{grid-template-columns:1fr}
+  .map-info{padding:60px 24px}
+  .map-embed{min-height:350px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat::after{display:none}
+  nav{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:560px){
+  header{padding:0 16px;height:60px}
+  .section{padding:56px 16px}
+  .stats{padding:0 16px}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat{padding:24px 16px}
+  .stat-num{font-size:32px}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:240px}
+  .about-imgs{grid-template-columns:1fr;gap:8px}
+  .about-img:first-child{grid-row:auto;height:220px}
+  .about-img{height:180px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-bottom{flex-direction:column}
+  .hero h1{font-size:clamp(36px,10vw,52px)}
+  .hero-sub{font-size:15px}
+  .btn{padding:12px 28px;font-size:12px;width:100%;justify-content:center}
+  .map-info{padding:40px 16px}
+  .popup-content{margin:20% auto;padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">
+    <img src="uploads/logo sin fondo.png" alt="ARIFOMA logo">
+    <div class="logo-text">
+      <span class="logo-name">ARIFOMA</span>
+      <span class="logo-sub">Áridos Fonolíticos Maspalomas</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#planta">Planta</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="javascript:openContactPopup()">Contacto</a>
+    <a href="javascript:openContactPopup()" class="nav-cta">Solicitar info</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#catalogo" onclick="closeMobile()">Catálogo</a>
+  <a href="#planta" onclick="closeMobile()">Planta</a>
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="javascript:void(0)" onclick="closeMobile();openContactPopup()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="uploads/WhatsApp Image 2025-10-08 at 13.02.32-5fec904d.jpeg" alt="Cantera ARIFOMA">
+  </div>
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <div class="hero-label">Cantera activa en Gran Canaria</div>
+    <h1>Áridos<br><em>fonolíticos</em><br>de Maspalomas</h1>
+    <p class="hero-sub">Suministro de áridos de alta calidad extraídos directamente de cantera en el sur de Gran Canaria. Granulometrías para construcción, obra civil e infraestructura.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+      <button onclick="openContactPopup()" class="btn btn-ghost">Contactar</button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner stagger reveal">
+    <div class="stat">
+      <div class="stat-num" data-count="5">+5</div>
+      <div class="stat-lbl">Años en activo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-lbl">Granulometrías</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">CE</div>
+      <div class="stat-lbl">Certificación</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" style="font-size:28px">JUAN GRANDE</div>
+      <div class="stat-lbl">Origen: Gran Canaria</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section class="section" id="catalogo">
+  <div class="section-narrow">
+    <div class="reveal">
+      <div class="sec-label">Catálogo de productos</div>
+      <div class="sec-title">Nuestros materiales</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="products stagger reveal">
+      <div class="product">
+        <span class="product-tag">Árido fino</span>
+        <div class="product-size">0/4</div>
+        <div class="product-name">Polvillo</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">Árido de granulometría fina ideal para morteros, revocos y hormigones de alta densidad. Excelente trabajabilidad y adherencia gracias a la textura superficial de la fonolita volcánica.</p>
+        <div class="product-chips">
+          <span class="chip">Morteros</span><span class="chip">Revocos</span><span class="chip">Hormigón</span><span class="chip">Prefabricados</span>
+        </div>
+      </div>
+      <div class="product">
+        <span class="product-tag">Árido medio</span>
+        <div class="product-size">4/12</div>
+        <div class="product-name">Grava</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">Granulometría media con alta resistencia a la fragmentación. Muy demandada para hormigones estructurales, capas de base en pavimentación y rellenos drenantes controlados.</p>
+        <div class="product-chips">
+          <span class="chip">Hormigón estructural</span><span class="chip">Bases</span><span class="chip">Drenaje</span>
+        </div>
+      </div>
+      <div class="product">
+        <span class="product-tag">Árido grueso</span>
+        <div class="product-size">12/20</div>
+        <div class="product-name">Grava</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">Grava gruesa de baja absorción y elevada dureza. Apta para hormigones pesados, capas de rodadura en firmes y aplicaciones ferroviarias de balasto complementario.</p>
+        <div class="product-chips">
+          <span class="chip">Firmes</span><span class="chip">Hormigón pesado</span><span class="chip">Ferroviario</span>
+        </div>
+      </div>
+      <div class="product">
+        <span class="product-tag">Árido grueso</span>
+        <div class="product-size">20/40</div>
+        <div class="product-name">Piedra machacada</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">Fracción de mayor tamaño para obra civil de gran escala. Utilizada en escolleras, estabilización de taludes, rellenos de gran volumen y bases de cimentación en terrenos blandos.</p>
+        <div class="product-chips">
+          <span class="chip">Escolleras</span><span class="chip">Taludes</span><span class="chip">Cimentaciones</span>
+        </div>
+      </div>
+      <div class="product">
+        <span class="product-tag">Mezcla</span>
+        <div class="product-size">0/20</div>
+        <div class="product-name">Revuelto</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">Mezcla granulométrica continua sin clasificar, económica y versátil. Empleada habitualmente como zahorra natural para subbases de carreteras, rellenos de zanjas y nivelaciones de parcelas.</p>
+        <div class="product-chips">
+          <span class="chip">Subbases</span><span class="chip">Zanjas</span><span class="chip">Nivelación</span><span class="chip">Zahorras</span>
+        </div>
+      </div>
+      <div class="product product-cta">
+        <span class="product-tag">Consulta</span>
+        <div class="product-size">Otros</div>
+        <div class="product-name">Productos a medida</div>
+        <div class="product-divider"></div>
+        <p class="product-desc">¿Necesitas una granulometría especial o un volumen fuera de lo habitual? Contacta con nosotros y estudiamos tu caso. Disponemos de fracciones adicionales y podemos adaptarnos a requerimientos específicos de obra.</p>
+        <div class="product-chips">
+          <span class="chip">Fracciones especiales</span><span class="chip">Grandes volúmenes</span><span class="chip">A medida</span>
+        </div>
+        <button onclick="openContactPopup()" class="product-cta-btn">Contactar con nosotros</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APLICACIONES -->
+<section class="section apps-section" id="aplicaciones">
+  <div class="section-narrow">
+    <div class="reveal">
+      <div class="sec-label" style="color:var(--green-light)">Usos y aplicaciones</div>
+      <div class="sec-title" style="color:#fff">Dónde se usa nuestro árido</div>
+      <div class="sec-line" style="background:var(--green-light)"></div>
+    </div>
+    <div class="apps stagger reveal">
+      <div class="app-card">
+        <div class="app-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 20h20M4 20V8l8-6 8 6v12" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round"/><rect x="9" y="13" width="6" height="7" stroke="var(--green)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="app-title">Edificación</div>
+        <p class="app-desc">Hormigones estructurales, soleras, cimentaciones y prefabricados para obra civil y residencial.</p>
+        <div class="product-chips"><span class="chip">Hormigón HA</span><span class="chip">Soleras</span><span class="chip">Cimientos</span></div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 12h20M2 17h20M5 7h14" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="7" r="2" stroke="var(--green)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="app-title">Carreteras</div>
+        <p class="app-desc">Subbases, zahorra para firmes, capas de rodadura y rellenos de zanjas en infraestructura viaria.</p>
+        <div class="product-chips"><span class="chip">Zahorra</span><span class="chip">Subbases</span><span class="chip">Firmes</span></div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17l4-8 4 5 3-3 4 6" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 20h20" stroke="var(--green)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="app-title">Obra Civil</div>
+        <p class="app-desc">Escolleras, estabilización de taludes, obras portuarias y rellenos de gran volumen para infraestructuras públicas.</p>
+        <div class="product-chips"><span class="chip">Escolleras</span><span class="chip">Taludes</span><span class="chip">Puertos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section class="section">
+  <div class="section-narrow">
+    <div class="reveal">
+      <div class="sec-label">Calidad y normativa</div>
+      <div class="sec-title">Certificaciones</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="certs stagger reveal">
+      <div class="cert">
+        <div class="cert-big">CE</div>
+        <div class="cert-name">Marcado CE</div>
+        <p class="cert-desc">Todos nuestros áridos disponen de marcado CE conforme al Reglamento (UE) nº 305/2011.</p>
+      </div>
+      <div class="cert">
+        <div class="cert-big">CTL</div>
+        <div class="cert-name">Control de Ensayo</div>
+        <p class="cert-desc">Control interno continuo con ensayos de granulometría, Los Ángeles y absorción de agua.</p>
+      </div>
+      <div class="cert">
+        <div class="cert-big">ANEFA</div>
+        <div class="cert-name">ANEFA</div>
+        <p class="cert-desc">Miembro de la Asociación Nacional de Empresarios Fabricantes de Áridos (ANEFA).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA / PLANTA -->
+<section class="section" style="background:var(--bg2);border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05)" id="planta">
+  <div class="section-narrow">
+    <div class="reveal">
+      <div class="sec-label">Instalaciones</div>
+      <div class="sec-title">Nuestra planta</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="gallery stagger reveal">
+      <div class="gallery-item tall">
+        <img src="uploads/WhatsApp Image 2025-10-08 at 13.02.32-5fec904d.jpeg" alt="Vista general de la cantera">
+        <div class="gallery-label"><span>Vista general</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2025-10-28 at 14.33.48-ec053430.jpeg" alt="Maquinaria CAT">
+        <div class="gallery-label"><span>Maquinaria</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/Gemini_Generated_Image_hobmq8hobmq8hobm.png" alt="Planta nocturna">
+        <div class="gallery-label"><span>Planta nocturna</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/20240109_071546.jpg" alt="Amanecer en cantera">
+        <div class="gallery-label"><span>Amanecer</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/20231221_093240.jpg" alt="Cantera">
+        <div class="gallery-label"><span>Cantera</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section" id="nosotros">
+  <div class="section-narrow">
+    <div class="about-content">
+      <div class="about-text reveal-left">
+        <div class="sec-label">Quiénes somos</div>
+        <div class="sec-title">Cantera con más de 3 años de experiencia</div>
+        <p>ARIFOMA — Áridos Fonolíticos Maspalomas, SL es una empresa canaria especializada en la extracción y clasificación de áridos de origen volcánico fonolítico en el sur de Gran Canaria.</p>
+        <p>Nuestras instalaciones cuentan con maquinaria moderna de machaqueo y clasificación granulométrica, garantizando fracciones homogéneas y certificadas conforme a la normativa UNE-EN vigente.</p>
+        <p>Suministramos a empresas constructoras, promotoras y administraciones públicas en toda la isla, con servicio de transporte propio y capacidad de carga inmediata.</p>
+      </div>
+      <div class="about-imgs reveal-right">
+        <div class="about-img">
+          <img src="uploads/WhatsApp Image 2025-10-08 at 13.02.32-5fec904d.jpeg" alt="Cantera">
+        </div>
+        <div class="about-img">
+          <img src="uploads/WhatsApp Image 2025-10-28 at 14.33.48-ec053430.jpeg" alt="Maquinaria">
+        </div>
+        <div class="about-img">
+          <img src="uploads/20231221_093240.jpg" alt="Cantera">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section style="background:var(--bg);border-top:1px solid rgba(0,0,0,.05)" id="ubicacion">
+  <div class="map-section">
+    <div class="map-info reveal-left">
+      <div class="sec-label">Cómo llegar</div>
+      <div class="sec-title">Cantera en Juan Grande</div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.8">Ubicados en  Juan Grande, en el municipio de San Bartolomé de Tirajana, con acceso directo desde la GC-1 y la GC-500. Carga disponible en horario de lunes a viernes.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(0,0,0,.06);padding-top:24px;margin-top:8px">
+        <div class="map-detail">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="var(--green)" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="var(--green)" stroke-width="1.5"/></svg>
+          <div>
+            <div class="map-detail-label">Dirección</div>
+            <div class="map-detail-value"><a href="https://www.google.com/maps/search/GC+500,+35107+Juan+Grande,+Gran+Canaria,+España" target="_blank" rel="noopener">GC 500, 35107 Juan Grande<br>Gran Canaria, España</a></div>
+          </div>
+        </div>
+        <div class="map-detail">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="var(--green)" stroke-width="1.5"/></svg>
+          <div>
+            <div class="map-detail-label">Teléfono</div>
+            <div class="map-detail-value"><a href="tel:+34928177281">+34 928 177 281</a> · <a href="tel:+34620488147">+34 620 488 147</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps?q=27.79812637650836,-15.502724614837213&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación ARIFOMA"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP CONTACTO -->
+<div id="contactPopup" class="popup">
+  <div class="popup-content">
+    <div class="popup-header">
+      <h2>Contáctanos</h2>
+      <button class="popup-close" onclick="closeContactPopup()">&times;</button>
+    </div>
+    <form class="popup-form" action="https://formsubmit.co/info@arifoma.com" method="POST">
+      <input type="hidden" name="_subject" value="Nueva consulta desde la web de ARIFOMA">
+      <input type="hidden" name="_template" value="box">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://arifoma.com/gracias.html">
+      <input type="hidden" name="_autoresponse" value="Gracias por contactar con ARIFOMA. Hemos recibido su consulta y le responderemos a la brevedad. — Equipo ARIFOMA">
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="telefono" placeholder="Teléfono" required>
+      <textarea name="mensaje" placeholder="Mensaje o consulta" required></textarea>
+      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--muted);line-height:1.5">
+        <input type="checkbox" name="privacidad" required style="margin-top:3px;accent-color:var(--green);flex-shrink:0;width:16px;height:16px;cursor:pointer">
+        He leído y acepto la <a href="politica-privacidad.html" target="_blank" style="color:var(--green);text-decoration:underline">Política de Privacidad</a>
+      </label>
+      <button type="submit" class="popup-submit">Enviar mensaje</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:14px">
+        <img src="uploads/logo sin fondo.png" alt="ARIFOMA" style="width:36px;height:36px;object-fit:contain">
+        <div class="logo-text">
+          <span class="logo-name" style="color:#fff;font-size:18px">ARIFOMA</span>
+          <span class="logo-sub" style="color:rgba(255,255,255,.4)">Áridos Fonolíticos Maspalomas, SL</span>
+        </div>
+      </a>
+      <p>Extracción y suministro de áridos volcánicos fonolíticos en Gran Canaria.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>Tel: <a href="tel:+34928177281">+34 928 177 281</a></p>
+      <p>Móvil: <a href="tel:+34620488147">+34 620 488 147</a></p>
+      <a href="mailto:info@arifoma.com">info@arifoma.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ubicación</h4>
+      <p>GC 500</p>
+      <p>35107 Juan Grande</p>
+      <p>Gran Canaria, España</p>
+    </div>
+    <div class="footer-col">
+      <h4>Horario</h4>
+      <p>Lunes a Jueves</p>
+      <p>07:00 – 17:00 h</p>
+      <p style="margin-top:8px">Viernes</p>
+      <p>07:00 – 15:00 h</p>
+    </div>
+    <div class="footer-col">
+      <h4>Subvención</h4>
+      <img src="uploads/Subvencion-4169fce1.png" alt="Subvención" style="max-width:100%;height:auto;opacity:.7;margin-top:4px">
+    </div>
+  </div>
+  <div class="footer-bottom" style="flex-wrap:wrap;gap:12px">
+    <p>&copy; 2026 ARIFOMA — Áridos Fonolíticos Maspalomas, SL — B76362706</p>
+    <div style="display:flex;gap:20px">
+      <a href="aviso-legal.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;letter-spacing:.08em;transition:color .3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.4)'">Aviso Legal</a>
+      <a href="politica-privacidad.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;letter-spacing:.08em;transition:color .3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.4)'">Privacidad</a>
+      <a href="politica-cookies.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;letter-spacing:.08em;transition:color .3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.4)'">Cookies</a>
+    </div>
+    <p>Gran Canaria · Islas Canarias · España</p>
+    <p>Web diseñada y desarrollada por <a href="https://www.canariaslead.com" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);transition:color .3s,border-color .3s" onmouseover="this.style.color='#fff';this.style.borderColor='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)';this.style.borderColor='rgba(255,255,255,.2)'">CanariasLead</a></p>
+  </div>
+</footer>
+
+<script>
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile nav
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.querySelector('.hamburger').classList.toggle('active');
+  document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+}
+function closeMobile() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.querySelector('.hamburger').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Popup
+const popup = document.getElementById('contactPopup');
+function openContactPopup() {
+  popup.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeContactPopup() {
+  popup.style.display = 'none';
+  document.body.style.overflow = '';
+}
+window.addEventListener('click', e => { if (e.target === popup) closeContactPopup(); });
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger');
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealIO.observe(el));
+
+// Stat counter
+const statNums = document.querySelectorAll('.stat-num');
+const statIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const text = el.textContent.trim();
+      const num = parseInt(text);
+      if (!isNaN(num)) {
+        let start = 0;
+        const step = Math.ceil(num / 30);
+        const t = setInterval(() => {
+          start = Math.min(start + step, num);
+          el.textContent = (text.startsWith('+') ? '+' : '') + start;
+          if (start >= num) clearInterval(t);
+        }, 40);
+      }
+      statIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statIO.observe(el));
+</script>
+
+</body>
+</html>
