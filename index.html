@@ -621,10 +621,17 @@ footer{background:var(--green-deeper);padding:64px 48px 40px;color:#fff}
       <p style="margin-top:8px">Viernes</p>
       <p>07:00 – 15:00 h</p>
     </div>
-    <div class="footer-col">
-      <h4>Subvención</h4>
-      <img src="uploads/Subvencion-4169fce1.png" alt="Subvención" style="max-width:100%;height:auto;opacity:.7;margin-top:4px">
-    </div>
+  </div>
+
+  <!-- Subvención destacada -->
+  <div style="margin-top:40px;padding:30px;background:rgba(255,255,255,.08);border-radius:12px;text-align:center">
+    <h4 style="margin-bottom:16px;font-size:1.1rem;letter-spacing:.08em">Subvención</h4>
+    <img src="uploads/Subvencion-4169fce1.png" alt="Subvención" style="max-width:500px;width:100%;height:auto;opacity:.85;cursor:pointer" onclick="document.getElementById('subvencion-modal').style.display='flex'" title="Click para ampliar">
+  </div>
+
+  <!-- Modal subvención -->
+  <div id="subvencion-modal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);align-items:center;justify-content:center;cursor:pointer">
+    <img src="uploads/Subvencion-4169fce1.png" alt="Subvención" style="max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5)">
   </div>
   <div class="footer-bottom" style="flex-wrap:wrap;gap:12px">
     <p>&copy; 2026 ARIFOMA — Áridos Fonolíticos Maspalomas, SL — B76362706</p>

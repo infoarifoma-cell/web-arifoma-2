@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\ficha tecnica\\\\04v2.pdf\" \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\uploads\\\\ficha-tecnica-0-4.pdf\")",
+      "Bash(cp \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\ficha tecnica\\\\412v2.pdf\" \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\uploads\\\\ficha-tecnica-4-12.pdf\")",
+      "Bash(cp \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\ficha tecnica\\\\1220v2.pdf\" \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\uploads\\\\ficha-tecnica-12-20.pdf\")",
+      "Bash(cp \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\ficha tecnica\\\\2040v2.pdf\" \"C:\\\\Users\\\\Usuario\\\\OneDrive - ARIFOMA\\\\Arifoma\\\\10. INFORMATICA\\\\10.04 PAGINA WEB\\\\Web\\\\Web2\\\\web arifoma\\\\uploads\\\\ficha-tecnica-20-40.pdf\")",
+      "Bash(cp \"ficha tecnica/04v2.pdf\" \"uploads/04v2.pdf\")",
+      "Bash(cp \"ficha tecnica/412v2.pdf\" \"uploads/412v2.pdf\")",
+      "Bash(cp \"ficha tecnica/1220v2.pdf\" \"uploads/1220v2.pdf\")",
+      "Bash(cp \"ficha tecnica/2040v2.pdf\" \"uploads/2040v2.pdf\")",
+      "Bash(rm uploads/ficha-tecnica-0-4.pdf uploads/ficha-tecnica-4-12.pdf uploads/ficha-tecnica-12-20.pdf uploads/ficha-tecnica-20-40.pdf)"
+    ]
+  }
+}
